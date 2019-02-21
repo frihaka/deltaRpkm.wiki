@@ -14,7 +14,7 @@ It also includes methods to perform some batch effects controls and diagnostics 
 
 The pipeline overview is shown below:
 
-![deltaRpkm analysis](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_pipeline.png)
+![deltaRpkm analysis](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_pipeline.png)
 
 
 # 2 - Load datasets
@@ -90,7 +90,7 @@ This can be done with the function **deltaRPKMStats()**:
 ```
 This creates a **deltaRpkm_medians_plot.pdf** file in the working directory:
 
-![Median deltaRPKM values distribution across genes](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_medians_plot.png)
+![Median deltaRPKM values distribution across genes](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_medians_plot.png)
 
 
 ## Select the genes that are differentially present in the reference genome group 1
@@ -132,7 +132,7 @@ With the function **rpkmHeatmap()**:
 
 This creates an output figure **deltaRpkm_heatmap.tiff** in the working directory:
 
-![Heatmap](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_heatmap.png)
+![Heatmap](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_heatmap.png)
 
 # 7 - Miscellaneous
 
@@ -150,7 +150,7 @@ Use the function **batchCorrectRpkm()**:
 
 This creates two figures, deltaRpkm_pca_plot_**before**BatchCorrection_platform.pdf and deltaRpkm_pca_plot_**after**BatchCorrection_platform.pdf: <br>
 
-![Heatmap](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_PCA.png)
+![Heatmap](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_PCA.png)
 
 Then re-run the analysis with this new RPKM values table.
 
@@ -162,7 +162,7 @@ One can also play with the color breaks of the heatmap by adjusting the paramete
 > hist(rpkmtable$rpkm)
 ```
 
-![RPKM histogram](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_RPKM_histogram.png)
+![RPKM histogram](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_RPKM_histogram.png)
 
 The default settings and the peak boundaries used in **rpkmHeatmap()** function can be interrogating the package documentation:
 
@@ -172,7 +172,7 @@ The default settings and the peak boundaries used in **rpkmHeatmap()** function 
 
 The default peak boundaries are given as lower_limit = 300 and upper_limit = 550:
 
-![Heatmap default settings](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_rpkmHeatmap_defaults.png)
+![Heatmap default settings](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_rpkmHeatmap_defaults.png)
 
 One can adjust these values empirically (trial/errors) based on the RPKM histogram distribution above. Or use the method that is provided by deltaRpkm as **boundaries()**:
 
