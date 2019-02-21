@@ -1,5 +1,4 @@
-Welcome to the deltaRpkm wiki!
-
+A quick start guide to deltaRpkm
 
 # deltaRpkm
 This is an R package whose main purpose is to quickly identify genes potentially involved
@@ -13,20 +12,24 @@ The package provides functions to compute:
 
 It also includes methods to perform some batch effects controls and diagnostics plots.
 
-# Quick start
-The package provides some examples datasets to get the hands on. <br/>
+
+# Load datasets
+
+The package provides some examples datasets to get the hands on.
 
 ## Load a coverage table
+
 ```
 data("coverage_table_N51")
 ```
 
 ## Load a metadata table
+
 ```
 data("metadata_table_N51")
 ``` 
 
-Format the metadata table with **loadMetadata()**: <br/> 
+Format the metadata table with **loadMetadata()**: 
 
 ```
 design_table <- loadMetadata(user_metadata = metadata_table_N51,   
@@ -37,7 +40,8 @@ design_table <- loadMetadata(user_metadata = metadata_table_N51,
                              mapped_reads_colname = "mapped_reads")
 ```
 
-## Convert reads counts to RPKM
+# Convert reads counts to RPKM
+
 Format the metadata table with **rpkm()**: 
 ``` 
 rpkmtable <- rpkm(user_metadata = design_table,
@@ -46,7 +50,8 @@ rpkmtable <- rpkm(user_metadata = design_table,
                   heatmapbar_phenotype_colname = "infection")
 ```
 
-## Compute deltaRPKM
+# Compute deltaRPKM
+
 Format the metadata table with **deltarpkm()**:
 ```
 deltarpkm_table <- deltarpkm(rpkm_table = rpkmtable,                          
@@ -57,7 +62,11 @@ deltarpkm_table <- deltarpkm(rpkm_table = rpkmtable,
                              nonref_delta_phenotype = "Lineage_II")
 
 ```
-## Run basic statistics to identify genes differentially present
+
+# Identify genes differentially present
+
+## Strategy
+
 The strategy is to compute the:
 1. **_m_** : median deltaRPKM value per gene
 2. **_s_** : standard deviation of all the median deltaRPKM values
@@ -70,6 +79,7 @@ stats_table <- deltaRPKMStats(deltarpkm_table = deltarpkm_table)
 ```
 
 ## Visual check of the median deltaRPKM (_m_) values distribution
+
 ```
 median_plot(data_table = stats_table, 
 	    coverage_table = coverage_table_N51[, c("start", "end", "geneID")])
@@ -78,14 +88,17 @@ This creates a **deltaRpkm_medians_plot.pdf** file in the working directory:
 
 ![Median deltaRPKM values distribution across genes](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_medians_plot.png)
 
+
 ## Select the genes that are differentially present in the reference genome group 1
+
 ```
 differential_present_genes <- unique(stats_table[stats_table$selected_gene %in% "+", ]$geneID)
 ```
 
-## Heatmap of RPKM values clustering from the selected genes
+# Heatmap of RPKM values clustering from the selected genes
 
-### Select relevant RPKM values
+## Select relevant RPKM values
+
 The RPKM table can be subsetted with **subsetRPKMTable()**:
 ```
 heatmap_table <- subsetRPKMTable(rpkm_table = rpkmtable,
@@ -95,7 +108,8 @@ heatmap_table <- subsetRPKMTable(rpkm_table = rpkmtable,
                                  sd_filtered_genes = differential_present_genes)
 ```
 
-### Convert the subsetted RPKM tables to a matrix
+## Convert the subsetted RPKM tables to a matrix
+
 Use **convertHeatmapToMatrix()**:
 ```
 heatmap_matrix <- convertHeatmapToMatrix(wide_rpkm_table = heatmap_table,
@@ -103,7 +117,8 @@ heatmap_matrix <- convertHeatmapToMatrix(wide_rpkm_table = heatmap_table,
                                          heatmapbar_phenotype_colname = "infection")                                         
 ```
 
-### Plot the heatmap
+## Plot the heatmap
+
 With the function **rpkmHeatmap()**:
 ```
 rpkmHeatmap(filtered_rpkm_matrix = heatmap_matrix,                  
