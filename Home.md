@@ -74,7 +74,7 @@ stats_table <- deltaRPKMStats(deltarpkm_table = deltarpkm_table)
 median_plot(data_table = stats_table, 
 	    coverage_table = coverage_table_N51[, c("start", "end", "geneID")])
 ```
-![Median deltaRPKM values distribution](https://github.com/frihaka/deltaRpkm/deltaRpkm/deltaRpkm_medians_plot.pdf)
+![Median deltaRPKM values distribution](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_medians_plot.pdf)
 
 
 
