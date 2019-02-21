@@ -1,6 +1,6 @@
-A quick start guide to deltaRpkm
+A quick start with deltaRpkm
 
-# deltaRpkm
+# 1 - deltaRpkm
 This is an R package whose main purpose is to quickly identify genes potentially involved
 in a given phenotype by performing a differential analysis of genes coverage between two sets of
 closely related genomes (reference genome group 1 and comparison group 2). <br/>
@@ -10,10 +10,14 @@ The package provides functions to compute:
 3. selection of genes that are differentially present in the reference genome group 1
 4. heatmap plot to highlight the clustering of samples groups being compared, based on the RPKM values of the filtered genes
 
-It also includes methods to perform some batch effects controls and diagnostics plots.
+It also includes methods to perform some batch effects controls and diagnostics plots. <br>
+
+The pipeline overview is shown below:
+
+![deltaRpkm analysis](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_pipeline.png)
 
 
-# Load datasets
+# 2 - Load datasets
 
 The package provides some examples datasets to get the hands on.
 
@@ -40,7 +44,7 @@ Format the metadata table with **loadMetadata()**:
                              mapped_reads_colname = "mapped_reads")
 ```
 
-# Convert reads counts to RPKM
+# 3 - Convert reads counts to RPKM
 
 Format the metadata table with **rpkm()**: 
 ``` 
@@ -50,7 +54,7 @@ Format the metadata table with **rpkm()**:
                   heatmapbar_phenotype_colname = "infection")
 ```
 
-# Compute deltaRPKM values
+# 4 - Compute deltaRPKM values
 
 The difference in RPKM values for a given gene, between samples of group 1 and group 2 are calculated with **deltarpkm()**:
 ```
@@ -63,7 +67,7 @@ The difference in RPKM values for a given gene, between samples of group 1 and g
 
 ```
 
-# Identify genes differentially present
+# 5 - Identify genes differentially present
 
 ## Strategy
 
@@ -95,7 +99,7 @@ This creates a **deltaRpkm_medians_plot.pdf** file in the working directory:
 > differential_present_genes <- unique(stats_table[stats_table$selected_gene %in% "+", ]$geneID)
 ```
 
-# Heatmap of RPKM values clustering from the selected genes
+# 6 - Heatmap of RPKM values clustering from the selected genes
 
 ## Select relevant RPKM values
 
@@ -130,7 +134,7 @@ This creates an output figure **deltaRpkm_heatmap.tiff** in the working director
 
 ![Heatmap](https://github.com/frihaka/deltaRpkm/blob/master/deltaRpkm_heatmap.png)
 
-# Miscellaneous
+# 7 - Miscellaneous
 
 ## Batch effect correction
 deltaRpkm provides methods to check for potential batch effect in the dataset that could bias the RPKM values. <br>
@@ -190,6 +194,47 @@ One can adjust these values empirically (trial/errors) based on the RPKM histogr
 2 upper_limit         487
 ```
 
+# Session info
 
+```
+R version 3.4.4 (2018-03-15)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 14.04.5 LTS
+
+Matrix products: default
+BLAS: /usr/lib/libblas/libblas.so.3.0
+LAPACK: /usr/lib/lapack/liblapack.so.3.0
+
+locale:
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_GB.UTF-8        LC_COLLATE=en_US.UTF-8    
+ [5] LC_MONETARY=en_GB.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_GB.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C             LC_MEASUREMENT=en_GB.UTF-8 LC_IDENTIFICATION=C       
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] deltaRpkm_0.1.0 ggplot2_3.0.0   bindrcpp_0.2.2  testthat_2.0.0 
+
+loaded via a namespace (and not attached):
+ [1] colorspace_1.3-2     pryr_0.1.4           colorRamps_2.3       mclust_5.4.1         rprojroot_1.3-2     
+ [6] XVector_0.16.0       rstudioapi_0.7       roxygen2_6.1.0       bit64_0.9-7          AnnotationDbi_1.38.2
+[11] xml2_1.2.0           codetools_0.2-15     splines_3.4.4        annotate_1.54.0      compiler_3.4.4      
+[16] tictoc_1.0           backports_1.1.2      assertthat_0.2.0     Matrix_1.2-14        lazyeval_0.2.1      
+[21] limma_3.32.10        cli_1.0.1            tools_3.4.4          gtable_0.2.0         glue_1.3.0          
+[26] reshape2_1.4.3       dplyr_0.7.6          Rcpp_1.0.0           Biobase_2.36.2       Biostrings_2.44.2   
+[31] gdata_2.18.0         nlme_3.1-137         stringr_1.4.0        gtools_3.8.1         devtools_1.13.6     
+[36] XML_3.98-1.16        zlibbioc_1.22.0      scales_1.0.0         parallel_3.4.4       RColorBrewer_1.1-2  
+[41] memoise_1.1.0        gridExtra_2.3        stringi_1.2.4        RSQLite_2.1.1        genefilter_1.58.1   
+[46] S4Vectors_0.14.7     desc_1.2.0           caTools_1.17.1.1     BiocGenerics_0.22.1  BiocParallel_1.10.1 
+[51] rlang_0.3.1          pkgconfig_2.0.2      commonmark_1.6       matrixStats_0.54.0   bitops_1.0-6        
+[56] lattice_0.20-38      purrr_0.2.5          bindr_0.1.1          labeling_0.3         bit_1.1-14          
+[61] tidyselect_0.2.4     plyr_1.8.4           magrittr_1.5         R6_2.3.0             IRanges_2.10.5      
+[66] gplots_3.0.1         DBI_1.0.0            pillar_1.3.0         whisker_0.3-2        withr_2.1.2         
+[71] mgcv_1.8-27          survival_2.42-6      RCurl_1.95-4.11      ggfortify_0.4.5      tibble_1.4.2        
+[76] crayon_1.3.4         KernSmooth_2.23-15   grid_3.4.4           sva_3.24.4           data.table_1.11.8   
+[81] blob_1.1.1           digest_0.6.18        xtable_1.8-3         tidyr_0.8.1          stats4_3.4.4        
+[86] munsell_0.5.0   
+```
 
 
