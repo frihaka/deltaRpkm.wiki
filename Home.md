@@ -50,9 +50,9 @@ rpkmtable <- rpkm(user_metadata = design_table,
                   heatmapbar_phenotype_colname = "infection")
 ```
 
-# Compute deltaRPKM
+# Compute deltaRPKM values
 
-Format the metadata table with **deltarpkm()**:
+The difference in RPKM values for a given gene, between samples of group 1 and group 2 are calculated with **deltarpkm()**:
 ```
 deltarpkm_table <- deltarpkm(rpkm_table = rpkmtable,                          
                              genes_names = unique(rpkmtable$geneID),              
