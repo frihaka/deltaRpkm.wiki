@@ -1,4 +1,3 @@
-A quick start with deltaRpkm
 
 # 1 - deltaRpkm
 This is an R package whose main purpose is to quickly identify genes potentially involved
