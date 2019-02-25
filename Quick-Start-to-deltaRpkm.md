@@ -23,6 +23,11 @@ The package provides some examples datasets to get the hands on.
 ## Load a coverage table
 
 ```
+library("deltaRpkm")
+library("ggfortify")
+```
+
+```
 > data("coverage_table_N51")
 ```
 
