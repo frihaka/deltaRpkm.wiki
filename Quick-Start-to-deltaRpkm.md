@@ -16,9 +16,24 @@ The pipeline overview is shown below:
 ![deltaRpkm analysis](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_pipeline.png)
 
 # 2 - Pre-requisites
-1. R/Rstudio, minimum familiarity with R ecosystem
+1. R/Rstudio, minimum familiarity with R ecosystem (objects, working environment, installing packages from CRAN and Bioconductor)
 2. R dependencies: from CRAN (ggplot2, ggfortify, dplyr) and Bioconductor (sva, Biostrings)
 3. Two input files: **reads counts table** and **metadata table** (see working examples below to check out for the formats)
+
+## Install deltaRpkm
+Download the binary from GitHub. <br>
+Install either from terminal via:
+```
+R CMD INSTALL deltaRpkm_0.1.0_R_x86_64-pc-linux-gnu.tar.gz  # assuming no missing R dependencies, e.g ggplot2 etc
+```
+or from within R via:
+```
+> install.packages("deltaRpkm_0.1.0_R_x86_64-pc-linux-gnu.tar.gz",  
+                   repos = NULL,
+                   dependencies = TRUE)
+```
+
+
 
 # 3 - Load datasets
 
