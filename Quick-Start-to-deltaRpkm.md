@@ -168,7 +168,7 @@ One can also play with the color breaks of the heatmap by adjusting the paramete
 
 ![RPKM histogram](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_RPKM_histogram.png)
 
-The default settings and the peak boundaries used in **rpkmHeatmap()** function can be interrogating the package documentation:
+The default settings and the peak boundaries used in **rpkmHeatmap()** function can be checked by interrogating the package documentation:
 
 ```
 > ?rpkmHeatmap
