@@ -30,9 +30,9 @@ or from within R via:
 ```
 > install.packages("deltaRpkm_0.1.0_R_x86_64-pc-linux-gnu.tar.gz",  
                    repos = NULL,
-                   dependencies = TRUE)
+                   dependencies = TRUE)  # this makes sure that CRAN packages are installed if missing from your system
 ```
-In any ways, Bioconductor packages **sva** and **Biostrings** will need to be install if not already in the system.
+In any ways, Bioconductor packages **sva** and **Biostrings** will need to be installed if not already in the system.
 
 
 # 3 - Load datasets
