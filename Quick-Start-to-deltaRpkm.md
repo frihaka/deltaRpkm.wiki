@@ -178,7 +178,7 @@ The default settings and the peak boundaries used in **rpkmHeatmap()** function 
 
 Note how the default peak boundaries are given as lower_limit = 300 and upper_limit = 550. <br>
 
-One can adjust these values empirically (trial/errors) based on the RPKM histogram distribution above. Or use the method that is provided by deltaRpkm as **boundaries()**:
+One can adjust these values empirically (trial/errors) based on the RPKM histogram distribution above. Or use one of the methods provided by deltaRpkm as **boundaries()**:
 
 ```
 > res <- boundaries(x = rpkmtable$rpkm, strategy = "mclust")
