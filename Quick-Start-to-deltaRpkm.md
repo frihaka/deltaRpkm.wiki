@@ -174,9 +174,9 @@ The default settings and the peak boundaries used in **rpkmHeatmap()** function 
 > ?rpkmHeatmap
 ```
 
-The default peak boundaries are given as lower_limit = 300 and upper_limit = 550:
-
 ![Heatmap default settings](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_rpkmHeatmap_defaults.png)
+
+Note how the default peak boundaries are given as lower_limit = 300 and upper_limit = 550. <br>
 
 One can adjust these values empirically (trial/errors) based on the RPKM histogram distribution above. Or use the method that is provided by deltaRpkm as **boundaries()**:
 
