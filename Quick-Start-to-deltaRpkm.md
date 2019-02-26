@@ -159,25 +159,6 @@ This creates an output figure **deltaRpkm_heatmap.tiff** in the working director
 
 # 8 - Miscellaneous
 
-## Batch effect correction
-deltaRpkm provides methods to check for potential batch effect in the dataset that could bias the RPKM values. <br>
-Use the function **batchCorrectRpkm()**:
-```
-> corr_rpkmtable <- batchCorrectRpkm(batch_colname = "platform",
-			           batch_info_table = metadata_table_N51,
-			           rpkm_table = rpkmtable,
-			           sample_colname = "sample",
-			           delta_phenotype_colname = "lineage_type",
-			           heatmapbar_phenotype_colname = "infection")
-```
-
-This creates two figures, deltaRpkm_pca_plot_**before**BatchCorrection_platform.pdf and deltaRpkm_pca_plot_**after**BatchCorrection_platform.pdf: <br>
-
-![Heatmap](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_PCA.png)
-
-Then re-run the analysis with this new RPKM values table.
-
-
 ## Fine tune heatmap color breaks
 
 One can also play with the color breaks of the heatmap by adjusting the parameters in the **rpkmHeatmap()** function. The idea here is to adjust the colors to the samples/genes clustering in the heatmap, based on the RPKM values bimodal distribution by selecting the boundary RPKM values around the main peak:
