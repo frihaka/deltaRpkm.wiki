@@ -32,7 +32,7 @@ or from within R via:
                    repos = NULL,
                    dependencies = TRUE)
 ```
-
+In any ways, Bioconductor packages **sva** and **Biostrings** will need to be install if not already in the system.
 
 
 # 3 - Load datasets
