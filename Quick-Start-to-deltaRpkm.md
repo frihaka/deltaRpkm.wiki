@@ -15,8 +15,12 @@ The pipeline overview is shown below:
 
 ![deltaRpkm analysis](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_pipeline.png)
 
+# 2 - Pre-requisites
+1. R/Rstudio, minimum familiarity with R ecosystem
+2. R dependencies: from CRAN (ggplot2, ggfortify, dplyr) and Bioconductor (sva, Biostrings)
+3. Two input files: **reads counts table** and **metadata table** (see working examples below to check out for the formats)
 
-# 2 - Load datasets
+# 3 - Load datasets
 
 The package provides some examples datasets to get the hands on.
 
@@ -48,7 +52,7 @@ Format the metadata table with **loadMetadata()**:
                              mapped_reads_colname = "mapped_reads")
 ```
 
-# 3 - Convert reads counts to RPKM
+# 4 - Convert reads counts to RPKM
 
 Format the metadata table with **rpkm()**: 
 ``` 
@@ -58,7 +62,7 @@ Format the metadata table with **rpkm()**:
                   heatmapbar_phenotype_colname = "infection")
 ```
 
-# 4 - Compute deltaRPKM values
+# 5 - Compute deltaRPKM values
 
 The difference in RPKM values for a given gene, between samples of group 1 and group 2 are calculated with **deltarpkm()**:
 ```
@@ -71,7 +75,7 @@ The difference in RPKM values for a given gene, between samples of group 1 and g
 
 ```
 
-# 5 - Identify genes differentially present
+# 6 - Identify genes differentially present
 
 ## Strategy
 
@@ -103,7 +107,7 @@ This creates a **deltaRpkm_medians_plot.pdf** file in the working directory:
 > differential_present_genes <- unique(stats_table[stats_table$selected_gene %in% "+", ]$geneID)
 ```
 
-# 6 - Heatmap of RPKM values clustering from the selected genes
+# 7 - Heatmap of RPKM values clustering from the selected genes
 
 ## Select relevant RPKM values
 
@@ -138,7 +142,7 @@ This creates an output figure **deltaRpkm_heatmap.tiff** in the working director
 
 ![Heatmap](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_heatmap.png)
 
-# 7 - Miscellaneous
+# 8 - Miscellaneous
 
 ## Batch effect correction
 deltaRpkm provides methods to check for potential batch effect in the dataset that could bias the RPKM values. <br>
@@ -198,7 +202,7 @@ One can adjust these values empirically (trial/errors) based on the RPKM histogr
 2 upper_limit         487
 ```
 
-# Session info
+# 9 - Session info
 
 ```
 R version 3.4.4 (2018-03-15)
