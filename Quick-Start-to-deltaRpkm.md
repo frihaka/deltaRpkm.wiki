@@ -67,7 +67,7 @@ Format the metadata table with **loadMetadata()**:
                              mapped_reads_colname = "mapped_reads")
 ```
 
-# 4 - Convert reads counts to RPKM
+# 4 - Convert read counts to RPKM
 
 Format the metadata table with **rpkm()**: 
 ``` 
@@ -90,7 +90,7 @@ The difference in RPKM values for a given gene, between samples of group 1 and g
 
 ```
 
-# 6 - Identify genes differentially present
+# 6 - Identify differentially present genes
 
 ## Strategy
 
