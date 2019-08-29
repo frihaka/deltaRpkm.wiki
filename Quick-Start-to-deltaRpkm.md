@@ -24,11 +24,11 @@ The pipeline overview is shown below:
 Download the binary from GitHub. <br>
 Install either from terminal via:
 ```
-R CMD INSTALL deltaRpkm_0.1.0_ubuntu14.tar.gz  # assuming no missing R dependencies, e.g ggplot2 etc
+R CMD INSTALL path/2/deltaRpkm_0.1.0_ubuntu14.tar.gz  # assuming no missing R dependencies, e.g ggplot2 etc
 ```
 or from within R via:
 ```
-> install.packages("deltaRpkm_0.1.0_ubuntu14.tar.gz",  
+> install.packages("path/2/deltaRpkm_0.1.0_ubuntu14.tar.gz",  
                    repos = NULL,
                    dependencies = TRUE)  # this makes sure that CRAN packages are installed if missing from your system
 ```
