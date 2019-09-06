@@ -2,14 +2,14 @@
 # 1 - deltaRpkm
 This is an R package whose main purpose is to quickly identify genes potentially involved
 in a given phenotype by performing a differential analysis of genes coverage between two sets of
-closely related genomes (reference genome group 1 and comparison group 2). <br/>
+closely related bacterial genomes (reference genome group 1 and comparison group 2). <br/>
 The package provides functions to compute:
 1. **RPKM**, 
 2. **δRPKM**,
 3. selection of genes that are differentially present in the reference genome group 1
-4. heatmap plot to highlight the clustering of samples groups being compared, based on the RPKM values of the filtered genes
+4. heatmap plot to highlight the clustering of the groups of samples compared, based on the RPKM values of the filtered genes
 
-It also includes methods to perform some batch effects controls and diagnostics plots. <br>
+It also includes methods to perform some batch effect controls and diagnostic plots. <br>
 
 The pipeline overview is shown below:
 
@@ -18,7 +18,7 @@ The pipeline overview is shown below:
 # 2 - Pre-requisites
 1. R/Rstudio, minimum familiarity with R ecosystem (objects, working environment, installing packages from CRAN and Bioconductor)
 2. R dependencies: from CRAN (ggplot2, ggfortify, dplyr) and Bioconductor (sva, Biostrings)
-3. Two input files: **reads counts table** and **metadata table** (see working examples below to check out for the formats)
+3. Two input files: **read count table** and **metadata table** (see working examples below to check out for the formats)
 
 ## Install deltaRpkm
 Download the binary from GitHub. <br>
@@ -32,7 +32,7 @@ or from within R via:
                    repos = NULL,
                    dependencies = TRUE)  # this makes sure that CRAN packages are installed if missing from your system
 ```
-In any ways, Bioconductor packages **sva** and **Biostrings** will need to be installed if not already in the system.
+Bioconductor packages **sva** and **Biostrings** must be also installed if not already in the system.
 
 
 # 3 - Load datasets
@@ -97,8 +97,8 @@ The difference in RPKM values for a given gene, between samples of group 1 and g
 The strategy is to compute the:
 1. **_m_** : median deltaRPKM value per gene
 2. **_s_** : standard deviation of all the median deltaRPKM values
-3. differential gene presence significance threshold, arbitrarily chosen by default as **_2*s_**
-4. selection of the genes that present a median deltaRPKM value **_m>=2*s_**
+3. differential gene presence significance threshold, arbitrarily chosen by default as **_2*s_**. Please, be aware that this cut-off is very strict and the user can always modify it according to its own data.
+4. selection of the genes having a median deltaRPKM value **_m>=2*s_**
 
 This can be done with the function **deltaRPKMStats()**:
 ```
@@ -161,7 +161,7 @@ This creates an output figure **deltaRpkm_heatmap.tiff** in the working director
 
 ## Fine tune heatmap color breaks
 
-One can also play with the color breaks of the heatmap by adjusting the parameters in the **rpkmHeatmap()** function. The idea here is to adjust the colors to the samples/genes clustering in the heatmap, based on the RPKM values bimodal distribution by selecting the boundary RPKM values around the main peak:
+It is also possible to play with the color breaks of the heatmap by adjusting the parameters in the **rpkmHeatmap()** function. The idea is to adjust the colors to the samples/genes clustered in the heatmap, based on the bimodal distribution of the RPKM values by selecting the boundary RPKM values around the main peak:
 ```
 > hist(rpkmtable$rpkm)
 ```
