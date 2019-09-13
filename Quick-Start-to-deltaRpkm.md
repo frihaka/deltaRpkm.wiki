@@ -1,7 +1,7 @@
 
 # 1 - deltaRpkm
 This is an R package whose main purpose is to quickly identify genes potentially involved
-in a given phenotype by performing a differential analysis of genes coverage between two sets of
+in a given trait by performing a differential analysis of genes coverage between two sets of
 closely related bacterial genomes (reference genome group 1 and comparison group 2). <br/>
 The package provides functions to compute:
 1. **RPKM**, 
