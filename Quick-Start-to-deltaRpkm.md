@@ -113,7 +113,7 @@ This can be done with the function **deltaRPKMStats()**:
 ```
 This creates a **deltaRpkm_medians_plot.pdf** file in the working directory:
 
-![Median deltaRPKM values distribution across genes](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_medians_plot.pdf)
+![Median deltaRPKM values distribution across genes](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_medians_plot.png)
 
 
 ## Select the genes that are differentially present in the reference genome group 1
@@ -155,7 +155,7 @@ With the function **rpkmHeatmap()**:
 
 This creates an output figure **deltaRpkm_heatmap.tiff** in the working directory:
 
-![Heatmap](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_heatmap.tiff)
+![Heatmap](https://github.com/frihaka/deltaRpkm/blob/master/img/deltaRpkm_heatmap.png)
 
 # 8 - Miscellaneous
 
